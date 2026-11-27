@@ -1,49 +1,138 @@
-    var map = L.map('map').setView([29.88829, -97.93428], 17);
+let houstonParksData = null;
+/* Houston Green Spaces Web Mapping Project*/
 
-    var mapLink = '<a href="https://openstreetmap.org">OpenStreetMap</a>';
+//Initialize the map centered on Houston, Texas.
+var map = L.map('map').setView([29.7604, -95.3698], 11);
 
-    L.tileLayer('https://tile.openstreetmap.de/{z}/{x}/{y}.png', {
-        attribution: '&copy; ' + mapLink + ' Contributors',
-        maxZoom: 18
-    }).addTo(map);
+// Add the OpenStreetMap basemap.
+var mapLink = '<a href="https://www.openstreetmap.org">OpenStreetMap</a>';
 
-function measureDistance(lat1, lng1, lat2, lng2) {
-  var point1 = turf.point([lng1, lat1]);
-  var point2 = turf.point([lng2, lat2]);
-  var distance = turf.distance(point1, point2, { units: 'miles' });
-    L.marker([lat1, lng1]).addTo(map).bindPopup("<b>Bobcat Stadium</b>");
-    L.marker([lat2, lng2]).addTo(map).bindPopup("<b>Sewell Park</b><br>Distance: " + distance.toFixed(2) + " miles from Stadium").openPopup();
-    L.polyline([[lat1, lng1], [lat2, lng2]], { color: 'blue', weight: 4, dashArray: '5, 10' }).addTo(map);
+L.tileLayer('https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png?key=cb1_5g2q_1_42ce364139de29fc796b8e4c', {
+    attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
+    maxZoom: 19
+}).addTo(map);
+
+/* Houston Super Neighborhood Boundaries */
+
+fetch('COH_Super_Neighborhoods_view_-5705252749292437084.geojson')
+  .then(response => {
+    if (!response.ok) {
+      throw new Error('Could not load neighborhood data');
     }
-    measureDistance(29.8911, -97.9256, 29.888358, -97.933643);
-
-function calculatePolygonArea() {
-  var polygon = turf.polygon([[
-    [-97.9420, 29.8910],
-    [-97.9345, 29.8910],
-    [-97.9345, 29.8855],
-    [-97.9420, 29.8855],
-    [-97.9420, 29.8910]
-  ]]);
-
-  var area = turf.area(polygon);
-  var polygonLayer = L.geoJSON(polygon).addTo(map);
-  document.getElementById("areaDisplay").innerHTML =
-      "Polygon Area: " + area.toFixed(2) + "square meters";
-  return polygonLayer;
-}
- var polygonLayer = calculatePolygonArea();
-
-    var point = turf.point([-97.93428, 29.88829]);
-    L.geoJSON(point).addTo(map);
-    var bbox = [-97.9355, 29.8875, -97.9330, 29.8890];
-
-    var poly = turf.bboxPolygon(bbox);
-    L.geoJSON(poly,{
+    return response.json();
+  })
+  .then(data => {
+    const neighborhoodsLayer = L.geoJSON(data, {
       style: {
-        color:'#800000',
-        weight: 3,
-        fillColor: '#5c0000',
-        fillOpacity: 0.3
+        color: '#2878B5',
+        weight: 2,
+        fillColor: '#58A5D8',
+        fillOpacity: 0
+      },
+      onEachFeature: function(feature, layer) {
+  layer.on('click', function() {
+  const neighborhoodName = feature.properties.SNBNAME;
+
+  const results = document.getElementById('analysisResults');
+
+if (!houstonParksData) {
+    results.innerHTML =
+        '<h3>Park Coverage Analysis</h3>' +
+        '<p>Selected Neighborhood: ' + neighborhoodName + '</p>' +
+        '<p>Park data is still loading. Please click again.</p>';
+    return;
+}
+
+const neighborhoodArea = turf.area(feature);
+let parkArea = 0;
+
+houstonParksData.features.forEach(function(park) {
+    try {
+        const intersection = turf.intersect(
+            turf.featureCollection([feature, park])
+        );
+
+        if (intersection) {
+            parkArea += turf.area(intersection);
+        }
+    } catch (error) {
+        console.warn('Could not analyze park:', error);
+    }
+});
+
+const coveragePercent = (parkArea / neighborhoodArea) * 100;
+
+results.innerHTML =
+    '<h3>Park Coverage Analysis</h3>' +
+    '<p><em>Coverage includes all park types, regardless of the selected filter.</em></p>' +
+    '<p>Selected Neighborhood: ' + neighborhoodName + '</p>' +
+    '<p>Neighborhood Area: ' +
+    (neighborhoodArea / 1000000).toFixed(2) + ' km²</p>' +
+    '<p>Park Area: ' +
+    (parkArea / 1000000).toFixed(2) + ' km²</p>' +
+    '<p><strong>Park Coverage: ' +
+    coveragePercent.toFixed(2) + '%</strong></p>';
+});
+        if (feature.properties) {
+          layer.bindPopup(
+    '<b>Houston Super Neighborhood</b><br>' +
+    '<strong>' + feature.properties.SNBNAME + '</strong><br>' +
+    'Click this neighborhood to view its park coverage analysis below the map.'
+);
+        }
       }
-    }).addTo(map)
+    }).addTo(map);
+  })
+  .catch(error => console.error(error));
+
+/* Houston Parks Layer */
+fetch('houston_parks.geojson')
+  .then(response => {
+    if (!response.ok) {
+      throw new Error('Could not load Houston Parks data');
+    }
+    return response.json();
+  })
+  .then(data => {
+    houstonParksData = data;
+    const parksLayer = L.geoJSON(data, {
+      style: {
+        color: '#267A3E',
+        weight: 1,
+        fillColor: '#4CAF50',
+        fillOpacity: 0.65
+      },
+      onEachFeature: function(feature, layer) {
+        layer.bindPopup(
+  '<b>' + feature.properties.Name + '</b><br>' +
+  'Park Type: ' + feature.properties.Park_Type + '<br>' +
+  'Size: ' + feature.properties.Park_Acres + ' acres<br>' +
+  'Address: ' + feature.properties.Address
+);
+      }
+    }).addTo(map);
+    // Filter Houston parks by type
+document.getElementById('parkTypeSelect').addEventListener('change', function() {
+  const selectedType = this.value;
+
+  parksLayer.eachLayer(function(layer) {
+    const parkType = layer.feature.properties.Park_Type || '';
+
+    if (selectedType === 'all' || parkType.includes(selectedType)) {
+      if (!map.hasLayer(layer)) {
+        map.addLayer(layer);
+      }
+    } else {
+      if (map.hasLayer(layer)) {
+        map.removeLayer(layer);
+      }
+    }
+  });
+});
+  })
+  .catch(error => console.error(error));
+
+  // Reset map to the original Houston view
+document.getElementById('resetMapBtn').addEventListener('click', function() {
+    map.setView([29.7604, -95.3698], 11);
+});

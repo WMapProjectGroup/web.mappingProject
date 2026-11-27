@@ -9,10 +9,67 @@
 </head>
 <body>
 
-    <p>text link work in progress</p>
+    <header>
+    <h1>Houston Green Spaces Explorer</h1>
+    <p>Explore Houston's parks, filter by park type, and analyze green space coverage across neighborhoods.</p>
+</header>
+    <div id="parkFilter">
+  <label for="parkTypeSelect">Filter parks by type:</label>
+  <select id="parkTypeSelect">
+    <option value="all">All Parks</option>
+    <option value="Neighborhood Park">Neighborhood Parks</option>
+    <option value="Community Park">Community Parks</option>
+    <option value="Pocket Park">Pocket Parks</option>
+    <option value="Regional Park">Regional Parks</option>
+  </select>
+  <button id="resetMapBtn">Reset Map View</button>
+</div>
+<p class="map-instructions">
+  Click a neighborhood boundary to calculate its park coverage.
+  Use the dropdown above to filter parks by type.
+</p>
     <div id="map"></div>
+    <div id="mapLegend">
+    <span class="legend-parks"></span> Houston Parks
+    <span class="legend-neighborhoods"></span> Super Neighborhood Boundaries
+</div>
     <div id="areaDisplay"></div>
-
+    <div id="analysisResults"></div>
+    <section id="dataSources">
+    <h2>Data Sources</h2>
+    <p>
+        This interactive map uses geographic data from the
+        City of Houston Open Data Portal.
+    </p>
+    <ul>
+        <li>
+    <a href="https://houston-mycity.opendata.arcgis.com/datasets/13a5b57472b040ad85f5a8a74aa07c03/explore?location=29.864640%2C-95.418422%2C9"
+       target="_blank" rel="noopener noreferrer">
+        Houston Parks
+    </a>
+    – Park locations, boundaries, and classifications.
+</li>
+        <li>
+    <a href="https://houston-mycity.opendata.arcgis.com/datasets/71e2745273644d61bda82d04c44eb600/explore?location=29.823714%2C-95.415223%2C9"
+       target="_blank" rel="noopener noreferrer">
+        Houston Super Neighborhoods
+    </a>
+    – Neighborhood boundary polygons.
+</li>
+        <li>
+    Basemap –
+    <a href="https://carto.com/basemaps/"
+       target="_blank" rel="noopener noreferrer">
+        CARTO
+    </a>,
+    with
+    <a href="https://www.openstreetmap.org/copyright"
+       target="_blank" rel="noopener noreferrer">
+        OpenStreetMap contributors
+    </a>.
+</li>
+    </ul>
+</section>
 
     <div class="dropdown">
       <button class="dropbtn">About Us</button>

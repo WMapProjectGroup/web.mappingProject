@@ -55,3 +55,200 @@ html, body, #map {
 .dropdown:hover .dropdown-content {
   display: block;
 }
+
+
+/* Houston Green Spaces Header */
+header {
+    background-color: #f0f7f2;
+    padding: 12px 20px;
+    border-bottom: 3px solid #267a3e;
+}
+
+header h1 {
+    font-family: Arial, sans-serif;
+    font-size: 28px;
+    color: #205c35;
+    margin: 0 0 6px 0;
+}
+
+header p {
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    color: #444;
+    margin: 0;
+}
+
+
+/* Park filter styling */
+label {
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: #185c45;
+    margin-left: 20px;
+}
+
+#parkTypeSelect {
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    padding: 8px 12px;
+    border: 1px solid #b8cfc0;
+    border-radius: 6px;
+    background-color: white;
+    color: #234b3b;
+    margin: 10px 0;
+}
+
+
+/* Park Coverage Analysis Panel */
+#analysisResults {
+    font-family: Arial, sans-serif;
+    background-color: #f0f7f2;
+    border: 1px solid #c5ddcd;
+    border-left: 5px solid #267a3e;
+    border-radius: 8px;
+    padding: 20px 25px;
+    margin: 20px;
+    color: #234b3b;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+#analysisResults:empty {
+    display: none;
+}
+
+#analysisResults h3 {
+    color: #185c45;
+    font-size: 22px;
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+#analysisResults p {
+    font-size: 16px;
+    line-height: 1.6;
+    margin: 8px 0;
+}
+
+#analysisResults {
+    background-color: #f0f7f2;
+    border: 1px solid #c5ddcd;
+    border-radius: 6px;
+    padding: 12px 20px;
+    margin: 10px 20px;
+}
+
+/* Green symbol for parks */
+.legend-parks {
+    display: inline-block;
+    width: 18px;
+    height: 14px;
+    background-color: #4CAF50;
+    border: 1px solid #267A3E;
+    border-radius: 2px;
+}
+
+/* Blue symbol for neighborhood boundaries */
+.legend-neighborhoods {
+    display: inline-block;
+    width: 18px;
+    height: 14px;
+    background-color: transparent;
+    border: 2px solid #2878B5;
+    border-radius: 2px;
+}
+
+
+/* Map Legend */
+#mapLegend {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 12px 28px;
+    background-color: #f0f7f2;
+    border-top: 2px solid #267a3e;
+    font-size: 16px;
+    color: #174d35;
+}
+
+.legend-parks {
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    background-color: #4CAF50;
+    border: 1px solid #267A3E;
+    vertical-align: middle;
+    margin-right: 6px;
+}
+
+.legend-neighborhoods {
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    border: 2px solid #2878B5;
+    background-color: transparent;
+    vertical-align: middle;
+    margin-right: 6px;
+}
+
+/* Map Instructions */
+.map-instructions {
+    background-color: #f0f7f2;
+    color: #174d35;
+    padding: 12px 28px;
+    margin: 0;
+    border-left: 4px solid #267a3e;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+/* Reset Map Button */
+#resetMapBtn {
+    background-color: #176b45;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 12px 20px;
+    margin: 12px 28px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+#resetMapBtn:hover {
+    background-color: #104d32;
+}
+
+/* Align park filter and reset button */
+#parkFilter {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 28px;
+}
+
+#resetMapBtn {
+    margin: 0 0 0 auto;
+}
+
+/* Data Sources Section */
+#dataSources {
+    background-color: #eef5f0;
+    border: 1px solid #c5ddcd;
+    border-left: 6px solid #267a3e;
+    border-radius: 8px;
+    padding: 20px 28px;
+    margin: 20px 28px;
+    color: #145c45;
+}
+
+#dataSources h2 {
+    margin-top: 0;
+    font-size: 26px;
+}
+
+#dataSources li {
+    margin-bottom: 10px;
+    line-height: 1.5;
+}
