@@ -66,18 +66,20 @@ results.innerHTML =
     '<h3>Park Coverage Analysis</h3>' +
     '<p><em>Coverage includes all park types, regardless of the selected filter.</em></p>' +
     '<p>Selected Neighborhood: ' + neighborhoodName + '</p>' +
+    '<div class="coverage-stats">' +
     '<p>Neighborhood Area: ' +
     (neighborhoodArea / 1000000).toFixed(2) + ' km²</p>' +
     '<p>Park Area: ' +
     (parkArea / 1000000).toFixed(2) + ' km²</p>' +
     '<p><strong>Park Coverage: ' +
-    coveragePercent.toFixed(2) + '%</strong></p>';
+    coveragePercent.toFixed(2) + '%</strong></p>' +
+'</div>';
 });
         if (feature.properties) {
           layer.bindPopup(
     '<b>Houston Super Neighborhood</b><br>' +
     '<strong>' + feature.properties.SNBNAME + '</strong><br>' +
-    'Click this neighborhood to view its park coverage analysis below the map.'
+    'View the park coverage results for this neighborhood below the map.'
 );
         }
       }
