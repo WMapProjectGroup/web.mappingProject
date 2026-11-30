@@ -286,6 +286,9 @@ label {
 }
 
 @media (max-width: 600px) {
+  header {
+        padding-top: 75px;
+    }
     .dropdown {
         top: 10px;
         right: 15px;
@@ -302,5 +305,20 @@ label {
 @media (max-width: 600px) {
     .coverage-stats {
         grid-template-columns: 1fr;
+    }
+}
+
+/* Improve park filter layout on mobile */
+@media (max-width: 600px) {
+    #parkFilter {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 15px;
+        padding: 15px 20px;
+    }
+
+    #resetMapBtn {
+        margin: 0;
+        width: 100%;
     }
 }
