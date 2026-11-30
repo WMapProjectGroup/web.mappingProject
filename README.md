@@ -1,9 +1,9 @@
-# web.mappingProject
-
 # Houston Green Spaces Explorer
 
 ## Project Overview
 An interactive web mapping application that explores parks and green space accessibility across Houston, Texas.
+
+* **Live Interactive Map:** [https://wmapprojectgroup.github.io/web.mappingProject/](https://wmapprojectgroup.github.io/web.mappingProject/)
 
 ## Features
 - Interactive map of Houston parks and super neighborhoods
@@ -19,4 +19,3 @@ An interactive web mapping application that explores parks and green space acces
 - Turf.js
 - GeoJSON
 - GitHub Pages
-
