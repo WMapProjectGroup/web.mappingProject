@@ -3,7 +3,7 @@ let neighborhoodPopulationData = {};
 /* Houston Green Spaces Web Mapping Project*/
 
 // Load Houston Super Neighborhood population data.
-fetch('houston_super_neighborhood_population_2024.csv')
+fetch('data/houston_super_neighborhood_population_2024.csv')
     .then(response => {
         if (!response.ok) {
             throw new Error('Could not load population CSV');
@@ -42,7 +42,7 @@ L.tileLayer('https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png?k
 
 /* Houston Super Neighborhood Boundaries */
 
-fetch('COH_Super_Neighborhoods_view_-5705252749292437084.geojson')
+fetch('data/COH_Super_Neighborhoods_view_-5705252749292437084.geojson')
   .then(response => {
     if (!response.ok) {
       throw new Error('Could not load neighborhood data');
