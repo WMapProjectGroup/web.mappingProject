@@ -136,7 +136,7 @@ results.innerHTML =
   .catch(error => console.error(error));
 
 /* Houston Parks Layer */
-fetch('houston_parks.geojson')
+fetch('data/houston_parks.geojson')
   .then(response => {
     if (!response.ok) {
       throw new Error('Could not load Houston Parks data');
